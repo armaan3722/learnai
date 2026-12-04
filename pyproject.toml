@@ -1,0 +1,18 @@
+[project]
+name = "learnai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "Armaan Sandhu", email = "103614886+armaan3722@users.noreply.github.com" }]
+requires-python = ">=3.15"
+dependencies = ["fastapi[standard]>=0.165.0", "python-dotenv>=1.2.4", "uvicorn[standard]>=0.55.0"]
+
+[project.scripts]
+learnai = "learnai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.17.6", "ty>=1.0.0"]

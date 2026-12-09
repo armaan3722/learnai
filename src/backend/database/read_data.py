@@ -2,14 +2,12 @@ import json
 import sqlite3
 from typing import Any
 
-from database_connector import DatabaseConnector
+from backend.database.database_connector import DatabaseConnector
 
-
-TABLE_NAMES = {
-    "text": "texts"
-}
+TABLE_NAMES = {"text": "texts"}
 """Dict with table names, key is type named in slides and value is actual table
 name."""
+
 
 def get_all_slide_data(lesson_id: int) -> dict[str, Any] | bool:
     """Get all data about all slides and the elements on them.
@@ -61,7 +59,7 @@ def get_all_slide_data(lesson_id: int) -> dict[str, Any] | bool:
                 component_data[table_name] = {}
 
                 # Query required table
-                parameter_spaces = ','.join(['?'] * len(ids))
+                parameter_spaces = ",".join(["?"] * len(ids))
                 query = f"SELECT * FROM {table_name} WHERE id IN ({parameter_spaces})"
                 rows = db.query(query, ids)
 
@@ -75,6 +73,7 @@ def get_all_slide_data(lesson_id: int) -> dict[str, Any] | bool:
 
     except sqlite3.Error:
         return False
+
 
 if __name__ == "__main__":
     user_lesson_id = int(input("Enter lesson id: "))

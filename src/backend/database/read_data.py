@@ -51,6 +51,7 @@ def get_all_slide_data(lesson_id: int) -> dict[str, Any] | bool:
             # Dict for actual component data
             component_data = {}
 
+            # Get a dict with all component data
             for table_name, ids in component_ids.items():
                 if not ids:
                     continue
@@ -67,6 +68,8 @@ def get_all_slide_data(lesson_id: int) -> dict[str, Any] | bool:
                 for row in rows:
                     row_dict = dict(row)
                     component_data[table_name][row["id"]] = row_dict
+
+            component_data["slides"] = slides
 
             # Return all data
             return component_data

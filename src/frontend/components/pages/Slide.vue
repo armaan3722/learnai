@@ -18,9 +18,8 @@ if (!lessonID || !slideID) {
 }
 
 // Get the lesson data
-store.getLessonData(1)
+await store.getLessonData(1)
 let data = store.lessonData
-console.log(data)
 </script>
 
 <template>

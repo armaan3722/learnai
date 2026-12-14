@@ -5,7 +5,7 @@ export const lessonDataStore = defineStore('lessons', () => {
   // Variables
   const lessonLoaded = ref<number | null>(null)
   const lessonData: any = ref(null)
-  const maxSlide = ref(null)
+  const maxSlide = ref<number | null>(null)
   const missingSlides = ref([])
 
   // Function to get lesson data
@@ -14,12 +14,25 @@ export const lessonDataStore = defineStore('lessons', () => {
       // Access API
       let apiPath = "http://localhost:8000/v1/lessons/" + lesson_id
       let data = await fetch(apiPath)
-      lessonData.value = await data.json()
+      let jsonData = await data.json()
+      lessonData.value = jsonData
 
       // Update lesson loaded
       lessonLoaded.value = lesson_id
 
-      // Update max slide and missing slides
+      // Update max slide
+      let listOfSlides = Object.values(jsonData.slides)
+      maxSlide.value = 0
+      listOfSlides.forEach(slide => {
+        if (slide.slide_id > maxSlide.value) {
+          maxSlide.value = slide.slide_id
+        }
+      })
+
+      // Update missing slides list
+
+      // Return completed signal
+      return jsonData
     } catch (error) {
       // Report errors
       console.error("There was an error loading lesson: ", error)

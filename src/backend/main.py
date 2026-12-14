@@ -3,6 +3,7 @@ from typing import Any
 
 import uvicorn
 from dotenv import load_dotenv
+from fastapi.middleware.cors import CORSMiddleware
 
 from src.backend.api.api import app
 
@@ -28,7 +29,7 @@ def main() -> None:
 
     # Do fallback variable values
     hosting_port = get_int_value(os.getenv("HOSTING_PORT"), 8000)
-    frontend_port = get_int_value(os.getenv("FRONTEND_PORT"), 5174)
+    frontend_port = get_int_value(os.getenv("FRONTEND_PORT"), 5173)
     
     # Check if dev mode enabled
     if app_mode == "dev":

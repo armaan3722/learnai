@@ -1,4 +1,5 @@
 import vue from "@vitejs/plugin-vue";
+import vueDevTools from "vite-plugin-vue-devtools";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
@@ -13,5 +14,5 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: "serve",
   },
-  plugins: lazyPlugins(() => [vue()]),
+  plugins: lazyPlugins(() => [vue(), vueDevTools()]),
 });

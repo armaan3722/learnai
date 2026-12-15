@@ -5,9 +5,7 @@ from backend.database.read_data import get_all_slide_data
 
 app = FastAPI()
 
-origins = [
-    "http://localhost:5173"
-]
+origins = ["http://localhost:5173"]
 
 app.add_middleware(
     CORSMiddleware,

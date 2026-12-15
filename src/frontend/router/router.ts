@@ -28,7 +28,9 @@ const routes = [
     component: LessonThree,
   },
   {
-    path: "/lesson:lessonID/slide:slideID", name: "slide", component: Slide
+    path: "/lesson:lessonID/slide:slideID",
+    name: "slide",
+    component: Slide,
   },
   {
     path: "/:pathMatch(.*)*",

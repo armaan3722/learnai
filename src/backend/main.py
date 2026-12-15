@@ -3,7 +3,6 @@ from typing import Any
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi.middleware.cors import CORSMiddleware
 
 from src.backend.api.api import app
 
@@ -30,16 +29,25 @@ def main() -> None:
     # Do fallback variable values
     hosting_port = get_int_value(os.getenv("HOSTING_PORT"), 8000)
     frontend_port = get_int_value(os.getenv("FRONTEND_PORT"), 5173)
-    
+
     # Check if dev mode enabled
     if app_mode == "dev":
-        uvicorn.run("src.backend.api.api:app", host="127.0.0.1", port=hosting_port, reload=True)
+        uvicorn.run(
+            "src.backend.api.api:app", host="127.0.0.1", port=hosting_port, reload=True
+        )
         return
 
     # Check for preview mode
     if app_mode == "preview":
-        app.frontend("/", directory="/home/armaan/Documents/code-files/python-and-website/learnai/dist", fallback="index.html")
-        uvicorn.run("src.backend.api.api:app", host="127.0.0.1", port=hosting_port, reload=False)
+        app.frontend(
+            "/",
+            directory="/home/armaan/Documents/code-files/python-and-website/learnai/dist",
+            fallback="index.html",
+        )
+        uvicorn.run(
+            "src.backend.api.api:app", host="127.0.0.1", port=hosting_port, reload=False
+        )
+
 
 if __name__ == "__main__":
     main()

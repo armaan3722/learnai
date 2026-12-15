@@ -2,9 +2,8 @@
 name: Bugfix
 about: Report a bug to be fixed
 title: bugfix|hotfix/{name-of-bug}
-labels: 
-assignees: ''
-
+labels:
+assignees: ""
 ---
 
 # What is happening that shouldn't be happening?

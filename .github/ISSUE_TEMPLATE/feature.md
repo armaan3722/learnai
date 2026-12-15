@@ -3,8 +3,7 @@ name: Feature
 about: Suggest a new feature
 title: feature/{name-of-change}
 labels: enhancement
-assignees: ''
-
+assignees: ""
 ---
 
 # What is the new feature to add?

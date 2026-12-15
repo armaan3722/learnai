@@ -1,3 +1,10 @@
+<script setup lang="ts">
+const props = defineProps({
+  textToRender: String,
+});
+console.log(props.textToRender);
+</script>
+
 <template>
-  <p>This is content from a template</p>
+  <p>{{ props.textToRender }}</p>
 </template>

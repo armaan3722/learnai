@@ -1,16 +1,30 @@
 <script setup lang="ts">
-import { defineProps } from 'vue'
+import { defineProps, shallowRef } from "vue";
+import Text from "../elements/Text.vue";
 
+// Define props
 const props = defineProps({
   lessonID: Number,
   slideID: Number,
-  data: Object
-})
+  slideData: Object,
+  data: Object,
+});
+
+// Get values to pass to element
+const jsonData = JSON.parse(props.slideData.data);
+const elementToUse = shallowRef();
+let properties;
+
+if (jsonData.element.type === "text") {
+  elementToUse.value = Text;
+  properties = {
+    textToRender: props.data.texts[jsonData.element.id].text,
+  };
+}
 </script>
 
 <template>
-  <h1>Title</h1>
-  <div style="background-color: white; padding: 50px">
-    <p style="color: black">{{props.data.title}}</p>
+  <div style="background-color: gray; padding: 10px">
+    <component :is="elementToUse" v-bind="properties"></component>
   </div>
 </template>

@@ -23,24 +23,25 @@ if (!lessonID || !slideID) {
 let data = await store.getLessonData(lessonID);
 
 // Find the slide data
-let slideData = data.slides.find((item: { slide_id: number; }) => item.slide_id === slideID)
+let slideData = data.slides.find((item: { slide_id: number }) => item.slide_id === slideID);
 
 // Add the correct template
-const templateToUse = shallowRef()
-let properties
+const templateToUse = shallowRef();
+let properties;
 
 if (slideData.template == "single_element") {
-  templateToUse.value = SingleElement
+  templateToUse.value = SingleElement;
   properties = {
     lessonID: lessonID,
     slideID: slideID,
-    data: slideData
-  }
+    slideData: slideData,
+    data: data,
+  };
 }
 </script>
 
 <template>
-  <h1>{{slideData.title}}</h1>
+  <h1>{{ slideData.title }}</h1>
 
   <component :is="templateToUse" v-bind="properties"></component>
 </template>

@@ -9,7 +9,7 @@ export const lessonDataStore = defineStore("lessons", () => {
   const missingSlides = ref([]);
 
   // Function to get lesson data
-  async function getLessonData(lesson_id: number) {
+  async function fetchLessonData(lesson_id: number) {
     try {
       // Access API
       let apiPath = "http://localhost:8000/v1/lessons/" + lesson_id;
@@ -41,5 +41,15 @@ export const lessonDataStore = defineStore("lessons", () => {
     }
   }
 
-  return { lessonLoaded, lessonData, maxSlide, missingSlides, getLessonData };
+  async function getLessonData(lesson_id: number) {
+    // Check if already loaded
+    if (lesson_id === lessonLoaded.value) {
+      return lessonData.value;
+    }
+
+    // Get lesson data if not loaded
+    return await fetchLessonData(lesson_id);
+  }
+
+  return { lessonLoaded, lessonData, maxSlide, missingSlides, getLessonData, fetchLessonData };
 });

@@ -51,5 +51,5 @@ export const lessonDataStore = defineStore("lessons", () => {
     return await fetchLessonData(lesson_id);
   }
 
-  return { lessonLoaded, lessonData, maxSlide, missingSlides, getLessonData, fetchLessonData };
+  return { lessonLoaded, lessonData, maxSlide, missingSlides, getLessonData };
 });

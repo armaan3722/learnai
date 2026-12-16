@@ -1,18 +1,26 @@
 <script setup>
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 const router = useRouter();
+const route = useRoute();
+
+let prefix
+if (route.path === "/dev") {
+  prefix = "/dev/"
+} else {
+  prefix = "/"
+}
 </script>
 
 <template>
   <main>
     <h1>Learn about AI</h1>
     <div class="button-box">
-      <button type="button" @click="router.push('/lesson1/slide1')">Lesson 1: The components of AI</button>
-      <button type="button" @click="router.push('/lesson2/slide1')">
+      <button type="button" @click="router.push(prefix + 'lesson1/slide1')">Lesson 1: The components of AI</button>
+      <button type="button" @click="router.push(prefix + '/lesson2/slide1')">
         Lesson 2: AI for sourcing and managing datasets
       </button>
-      <button type="button" @click="router.push('/lesson3/slide1')">Lesson 3: AI in gaming</button>
+      <button type="button" @click="router.push(prefix + '/lesson3/slide1')">Lesson 3: AI in gaming</button>
     </div>
   </main>
 </template>

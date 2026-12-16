@@ -46,10 +46,19 @@ if (slideID < store.maxSlide) {
 } else {
   nextRoute.value = "/"
 }
+
+// Handle dev mode
+if (route.path.startsWith("/dev")) {
+  if (nextRoute.value === "/") {
+    nextRoute.value = "/dev";
+  } else {
+    nextRoute.value = "/dev" + nextRoute.value;
+  }
+}
 </script>
 
 <template>
-  <h1>{{ slideData.title }}</h1>
+  <h1 style="text-align: center">{{ slideData.title }}</h1>
 
   <component :is="templateToUse" v-bind="properties"></component>
 

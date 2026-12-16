@@ -24,7 +24,16 @@ if (jsonData.element.type === "text") {
 </script>
 
 <template>
-  <div style="background-color: gray; padding: 10px">
+  <div class="elementBox">
     <component :is="elementToUse" v-bind="properties"></component>
   </div>
 </template>
+
+<style scoped>
+.elementBox {
+  background-color: gray;
+  width: 95%;
+  margin: 5px auto;
+  padding: 5px 10px 5px 25px;
+}
+</style>

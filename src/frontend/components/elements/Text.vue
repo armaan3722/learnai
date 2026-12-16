@@ -2,7 +2,6 @@
 const props = defineProps({
   textToRender: String,
 });
-console.log(props.textToRender);
 </script>
 
 <template>

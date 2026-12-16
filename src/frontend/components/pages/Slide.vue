@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from "vue-router";
 import { lessonDataStore } from "../../stores/store.ts";
-import { shallowRef } from "vue";
+import { ref, shallowRef } from "vue";
 import SingleElement from "../templates/SingleElement.vue";
 
 // Create router
@@ -38,12 +38,35 @@ if (slideData.template == "single_element") {
     data: data,
   };
 }
+
+// Map path to push for next slide
+const nextRoute = ref()
+if (slideID < store.maxSlide) {
+  nextRoute.value = "/lesson" + lessonID + "/slide" + (slideID+1);
+} else {
+  nextRoute.value = "/"
+}
 </script>
 
 <template>
   <h1>{{ slideData.title }}</h1>
 
   <component :is="templateToUse" v-bind="properties"></component>
+
+  <div id="nextSlideButtonBox">
+    <button type="button" id="nextSlideButton" @click="router.push(nextRoute)">Next slide</button>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+#nextSlideButtonBox {
+  margin: 50px;
+}
+#nextSlideButton {
+  background-color: green;
+  width: 100%;
+  height: 100px;
+  align-self: center;
+  font-size: 36px;
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-  <RouterView v-slot="{ Component }">
+  <RouterView :key="$route.fullPath" v-slot="{ Component }">
     <Suspense>
       <component :is="Component" />
       <template #fallback> Loading... </template>

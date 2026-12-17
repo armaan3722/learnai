@@ -1,10 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomePage from "../components/pages/HomePage.vue";
-import LessonOne from "../components/pages/LessonOne.vue";
-import LessonTwo from "../components/pages/LessonTwo.vue";
-import LessonThree from "../components/pages/LessonThree.vue";
 import Slide from "../components/pages/Slide.vue";
 import NotFound from "../components/pages/NotFound.vue";
+import DevMode from "../components/pages/DevMode.vue";
+import DevSlide from "../components/pages/DevSlide.vue";
+import TwoStacked from "../components/templates/TwoStacked.vue";
 
 const routes = [
   {
@@ -13,28 +13,26 @@ const routes = [
     component: HomePage,
   },
   {
-    path: "/lesson1",
-    name: "lessonOne",
-    component: LessonOne,
+    path: "/lesson:lessonID/slide:slideID",
+    name: "slide",
+    component: Slide,
   },
   {
-    path: "/lesson2",
-    name: "lessonTwo",
-    component: LessonTwo,
+    path: "/dev",
+    name: "dev",
+    component: DevMode,
   },
   {
-    path: "/lesson3",
-    name: "lessonThree",
-    component: LessonThree,
-  },
-  {
-    path: "/lesson:lessonID/slide:slideID", name: "slide", component: Slide
+    path: "/dev/lesson:lessonID/slide:slideID",
+    name: "devSlide",
+    component: DevSlide,
   },
   {
     path: "/:pathMatch(.*)*",
     name: "notFound",
     component: NotFound,
   },
+  { path: "/temp", name: "temp", component: TwoStacked },
 ];
 
 const router = createRouter({

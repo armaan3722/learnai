@@ -3,6 +3,7 @@ import { useRoute, useRouter } from "vue-router";
 import { lessonDataStore } from "../../stores/store.ts";
 import { ref, shallowRef } from "vue";
 import SingleElement from "../templates/SingleElement.vue";
+import TwoStacked from "../templates/TwoStacked.vue";
 
 // Create router
 const route = useRoute();
@@ -29,8 +30,16 @@ let slideData = data.slides.find((item: { slide_id: number }) => item.slide_id =
 const templateToUse = shallowRef();
 let properties;
 
-if (slideData.template == "single_element") {
+if (slideData.template === "single_element") {
   templateToUse.value = SingleElement;
+  properties = {
+    lessonID: lessonID,
+    slideID: slideID,
+    slideData: slideData,
+    data: data,
+  };
+} else if (slideData.template === "two_stacked") {
+  templateToUse.value = TwoStacked;
   properties = {
     lessonID: lessonID,
     slideID: slideID,

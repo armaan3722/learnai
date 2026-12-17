@@ -29,7 +29,7 @@ if (jsonData[elementTag].type === "text") {
   properties = {
     imagePath: props.data.images[jsonData[elementTag].id].path,
     altText: props.data.images[jsonData[elementTag].id].altText,
-    width: jsonData.element.width,
+    width: jsonData[elementTag].width,
   }
 }
 </script>

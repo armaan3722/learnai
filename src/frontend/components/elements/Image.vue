@@ -7,5 +7,5 @@ const props = defineProps({
 </script>
 
 <template>
-  <img :src=props.imagePath :alt="props.altText" :width="width">
+  <img :src=props.imagePath :alt="props.altText" :width="width" style="margin-left: auto; margin-right: auto">
 </template>

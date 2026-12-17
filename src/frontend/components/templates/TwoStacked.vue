@@ -15,8 +15,8 @@ const propertiesOne = {
   slideID: props.slideID,
   slideData: props.slideData,
   data: props.data,
-  tagToUse: "firstElement"
-}
+  tagToUse: "firstElement",
+};
 
 // Define properties for second element
 const propertiesTwo = {
@@ -24,8 +24,8 @@ const propertiesTwo = {
   slideID: props.slideID,
   slideData: props.slideData,
   data: props.data,
-  tagToUse: "secondElement"
-}
+  tagToUse: "secondElement",
+};
 </script>
 
 <template>
@@ -45,6 +45,6 @@ const propertiesTwo = {
   display: grid;
   box-sizing: border-box;
   grid-template-rows: repeat(2, auto);
-  gap: 40px
+  gap: 40px;
 }
 </style>

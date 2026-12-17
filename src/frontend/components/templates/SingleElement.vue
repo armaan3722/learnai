@@ -14,8 +14,8 @@ const properties = {
   slideID: props.slideID,
   slideData: props.slideData,
   data: props.data,
-  tagToUse: "element"
-}
+  tagToUse: "element",
+};
 </script>
 
 <template>

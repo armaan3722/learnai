@@ -4,15 +4,15 @@ import { useRoute, useRouter } from "vue-router";
 const router = useRouter();
 const route = useRoute();
 
-let prefix
+let prefix;
 if (route.path === "/dev") {
-  prefix = "/dev/"
+  prefix = "/dev/";
 } else {
-  prefix = "/"
+  prefix = "/";
 }
 
 function goToLesson(lessonID) {
-  console.log(route.path)
+  console.log(route.path);
   if (route.path === "/dev/" || route.path === "/dev") {
     router.push("/dev/lesson" + lessonID + "/slide1");
   } else {

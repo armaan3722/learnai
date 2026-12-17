@@ -9,7 +9,7 @@ const props = defineProps({
   slideID: Number,
   slideData: Object,
   data: Object,
-  tagToUse: String
+  tagToUse: String,
 });
 
 // Get values to pass to element
@@ -30,7 +30,7 @@ if (jsonData[elementTag].type === "text") {
     imagePath: props.data.images[jsonData[elementTag].id].path,
     altText: props.data.images[jsonData[elementTag].id].altText,
     width: jsonData[elementTag].width,
-  }
+  };
 }
 </script>
 

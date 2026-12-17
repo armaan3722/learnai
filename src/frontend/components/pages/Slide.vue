@@ -49,11 +49,11 @@ if (slideData.template === "single_element") {
 }
 
 // Map path to push for next slide
-const nextRoute = ref()
+const nextRoute = ref();
 if (slideID < store.maxSlide) {
-  nextRoute.value = "/lesson" + lessonID + "/slide" + (slideID+1);
+  nextRoute.value = "/lesson" + lessonID + "/slide" + (slideID + 1);
 } else {
-  nextRoute.value = "/"
+  nextRoute.value = "/";
 }
 
 // Handle dev mode

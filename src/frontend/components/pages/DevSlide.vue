@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import Slide from "./Slide.vue"
+import Slide from "./Slide.vue";
 import { lessonDataStore } from "../../stores/store.ts";
-import {useRoute, useRouter} from "vue-router"
+import { useRoute, useRouter } from "vue-router";
 import { ref } from "vue";
 
 // Create route and router
-const route = useRoute()
-const router = useRouter()
+const route = useRoute();
+const router = useRouter();
 
 // Create store
 const store = lessonDataStore();
@@ -19,18 +19,18 @@ let slideID = Number(route.params.slideID);
 let data = await store.getLessonData(lessonID);
 
 // Map path to push for next slide
-const nextRoute = ref()
+const nextRoute = ref();
 if (slideID < store.maxSlide) {
-  nextRoute.value = "/dev/lesson" + lessonID + "/slide" + (slideID+1);
+  nextRoute.value = "/dev/lesson" + lessonID + "/slide" + (slideID + 1);
 } else {
-  nextRoute.value = "/dev"
+  nextRoute.value = "/dev";
 }
 
-const previousRoute = ref()
+const previousRoute = ref();
 if (slideID > 1) {
-  previousRoute.value = "/dev/lesson" + lessonID + "/slide" + (slideID-1);
+  previousRoute.value = "/dev/lesson" + lessonID + "/slide" + (slideID - 1);
 } else {
-  previousRoute.value = "/dev"
+  previousRoute.value = "/dev";
 }
 </script>
 

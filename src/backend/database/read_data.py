@@ -4,10 +4,7 @@ from typing import Any
 
 from backend.database.database_connector import DatabaseConnector
 
-TABLE_NAMES = {
-    "text": "texts",
-    "image": "images"
-}
+TABLE_NAMES = {"text": "texts", "image": "images"}
 """Dict with table names, key is type named in slides and value is actual table
 name."""
 

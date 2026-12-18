@@ -27,7 +27,7 @@ const properties = {
 <style scoped>
 .elementBox {
   background-color: gray;
-  width: 95%;
+  width: 75%;
   margin: 5px auto;
   padding: 15px 20px 15px 20px;
 }

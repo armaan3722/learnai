@@ -4,7 +4,7 @@ import Slide from "../components/pages/Slide.vue";
 import NotFound from "../components/pages/NotFound.vue";
 import DevMode from "../components/pages/DevMode.vue";
 import DevSlide from "../components/pages/DevSlide.vue";
-import TwoStacked from "../components/templates/TwoStacked.vue";
+import InteractiveNetwork from "../components/elements/InteractiveNetwork.vue";
 
 const routes = [
   {
@@ -32,7 +32,7 @@ const routes = [
     name: "notFound",
     component: NotFound,
   },
-  { path: "/temp", name: "temp", component: TwoStacked },
+  { path: "/temp", name: "temp", component: InteractiveNetwork },
 ];
 
 const router = createRouter({

@@ -2,11 +2,28 @@
 // Import statements
 import { ref } from "vue";
 import type { RawNeuron, ComputedNeuron } from "../../types/neuralNetwork.ts";
-import { inputRectFill, inputRectStroke, inputNeuronOnClick } from "../../scripts/inputNeuronHandler.ts";
+import {
+  inputRectFill,
+  inputRectStroke,
+  inputNeuronOnClick,
+  inputTextValue,
+} from "../../scripts/inputNeuronHandler.ts";
 
 // Define raw neural network
 let rawNeuralNetwork = ref<RawNeuron[][]>([
-  [{ type: "input", "inputStyle": "binary", "value": 1 }, { type: "input", "inputStyle": "binary", "value": 1 }],
+  [
+    {
+      type: "input",
+      inputStyle: "categorical",
+      value: 1,
+      numberOfCategories: 2,
+      categories: [
+        { name: "a", colour: "red" },
+        { name: "b", colour: "orange" },
+      ],
+    },
+    { type: "input", inputStyle: "binary", value: 1 },
+  ],
   [{ type: "regular" }, { type: "regular" }, { type: "regular" }],
 ]);
 
@@ -23,37 +40,37 @@ const maxLayerSize: number = rawNeuralNetwork.value.reduce(function (max: number
 
 // Compute id, x, and y for all neurons
 function computeNeuralNetwork(network: RawNeuron[][]): ComputedNeuron[][] {
-  return network.map(
-    function (layer, i) {
-      return layer.map(
-        function (neuron, j) {
-          return {
-            ...neuron,
-            id: `${i}:${j}`,
-            x: (2 * i + 1) * HORIZONTAL_PADDING + NEURON_SIZE * (i + 0.5),
-            y: (2 * j + 1) * VERTICAL_PADDING + NEURON_SIZE * (j + 0.5) + (VERTICAL_PADDING + NEURON_SIZE / 2) * (maxLayerSize - layer.length)
-          }
-        }
-      )
-    }
-  )
+  return network.map(function (layer, i) {
+    return layer.map(function (neuron, j) {
+      return {
+        ...neuron,
+        id: `${i}:${j}`,
+        x: (2 * i + 1) * HORIZONTAL_PADDING + NEURON_SIZE * (i + 0.5),
+        y:
+          (2 * j + 1) * VERTICAL_PADDING +
+          NEURON_SIZE * (j + 0.5) +
+          (VERTICAL_PADDING + NEURON_SIZE / 2) * (maxLayerSize - layer.length),
+      };
+    });
+  });
 }
 
-const neuralNetwork = ref<ComputedNeuron[][]>(computeNeuralNetwork(rawNeuralNetwork.value))
+const neuralNetwork = ref<ComputedNeuron[][]>(computeNeuralNetwork(rawNeuralNetwork.value));
 
 // Function to run on clicks
 function onClick(id: string) {
   // Get layer and neuron number
-  const layer = parseInt(id.split(":")[0])
-  const neuronNumber = parseInt(id.split(":")[1])
+  const layer = parseInt(id.split(":")[0]);
+  const neuronNumber = parseInt(id.split(":")[1]);
   const neuron = neuralNetwork.value[layer][neuronNumber];
 
   // Check neuron input type
   if (neuron.type === "input") {
-    inputNeuronOnClick(neuron)
+    inputNeuronOnClick(neuron);
   }
 }
 
+// Find rect fill colour
 function rectFill(neuron: ComputedNeuron) {
   switch (neuron.type) {
     case "input":
@@ -61,10 +78,19 @@ function rectFill(neuron: ComputedNeuron) {
   }
 }
 
+// Find rect outline colour
 function rectStroke(neuron: ComputedNeuron) {
   switch (neuron.type) {
     case "input":
       return inputRectStroke(neuron);
+  }
+}
+
+// Get text for under neurons
+function getText(neuron: ComputedNeuron) {
+  switch (neuron.type) {
+    case "input":
+      return inputTextValue(neuron);
   }
 }
 </script>
@@ -94,6 +120,15 @@ function rectStroke(neuron: ComputedNeuron) {
           :fill="rectFill(neuron)"
           :stroke="rectStroke(neuron)"
         ></rect>
+        <text
+          :x="neuron.x"
+          :y="neuron.y + NEURON_SIZE / 2 + 15"
+          fill="white"
+          text-anchor="middle"
+          font-size="14"
+        >
+          {{ getText(neuron) }}
+        </text>
       </template>
     </template>
   </svg>

@@ -1,33 +1,71 @@
 <script setup lang="ts">
-// Define network and constants for drawing dimensions
-let neuralNetwork = [
-  [{ type: "io" }, { type: "io" }],
+// Import statements
+import { ref } from "vue";
+import type { RawNeuron, ComputedNeuron } from "../../types/neuralNetwork.ts";
+import { inputRectFill, inputRectStroke, inputNeuronOnClick } from "../../scripts/inputNeuronHandler.ts";
+
+// Define raw neural network
+let rawNeuralNetwork = ref<RawNeuron[][]>([
+  [{ type: "input", "inputStyle": "binary", "value": 1 }, { type: "input", "inputStyle": "binary", "value": 1 }],
   [{ type: "regular" }, { type: "regular" }, { type: "regular" }],
-];
+]);
+
+// Drawing constants
 const HORIZONTAL_PADDING: number = 50;
 const VERTICAL_PADDING: number = 50;
 const NEURON_SIZE: number = 50;
 
 // Get overall size for svg
-const numberOfLayers: number = neuralNetwork.length;
-const maxLayerSize: number = neuralNetwork.reduce(function (max: number, layer) {
+const numberOfLayers: number = rawNeuralNetwork.value.length;
+const maxLayerSize: number = rawNeuralNetwork.value.reduce(function (max: number, layer) {
   return Math.max(max, layer.length);
 }, 0);
 
-// Add x, y, and id to all neurons
-for (const [i, layer] of neuralNetwork.entries()) {
-  for (const [j, neuron] of layer.entries()) {
-    neuron["id"] = `${i}:${j}`;
-    neuron["x"] = (2 * i + 1) * HORIZONTAL_PADDING + NEURON_SIZE * (i + 0.5);
-    neuron["y"] =
-      (2 * j + 1) * VERTICAL_PADDING +
-      NEURON_SIZE * (j + 0.5) +
-      (VERTICAL_PADDING + NEURON_SIZE / 2) * (maxLayerSize - layer.length);
+// Compute id, x, and y for all neurons
+function computeNeuralNetwork(network: RawNeuron[][]): ComputedNeuron[][] {
+  return network.map(
+    function (layer, i) {
+      return layer.map(
+        function (neuron, j) {
+          return {
+            ...neuron,
+            id: `${i}:${j}`,
+            x: (2 * i + 1) * HORIZONTAL_PADDING + NEURON_SIZE * (i + 0.5),
+            y: (2 * j + 1) * VERTICAL_PADDING + NEURON_SIZE * (j + 0.5) + (VERTICAL_PADDING + NEURON_SIZE / 2) * (maxLayerSize - layer.length)
+          }
+        }
+      )
+    }
+  )
+}
+
+const neuralNetwork = ref<ComputedNeuron[][]>(computeNeuralNetwork(rawNeuralNetwork.value))
+
+// Function to run on clicks
+function onClick(id: string) {
+  // Get layer and neuron number
+  const layer = parseInt(id.split(":")[0])
+  const neuronNumber = parseInt(id.split(":")[1])
+  const neuron = neuralNetwork.value[layer][neuronNumber];
+
+  // Check neuron input type
+  if (neuron.type === "input") {
+    inputNeuronOnClick(neuron)
   }
 }
 
-function onClick(id: string) {
-  console.log(id, "clicked")
+function rectFill(neuron: ComputedNeuron) {
+  switch (neuron.type) {
+    case "input":
+      return inputRectFill(neuron);
+  }
+}
+
+function rectStroke(neuron: ComputedNeuron) {
+  switch (neuron.type) {
+    case "input":
+      return inputRectStroke(neuron);
+  }
 }
 </script>
 
@@ -47,13 +85,14 @@ function onClick(id: string) {
           fill="#FF0000"
         ></circle>
         <rect
-          v-if="neuron.type === 'io'"
+          v-if="neuron.type === 'input' || neuron.type === 'output'"
           @click="onClick(neuron.id)"
           :x="neuron.x - NEURON_SIZE / 2"
           :y="neuron.y - NEURON_SIZE / 2"
           :width="NEURON_SIZE"
           :height="NEURON_SIZE"
-          fill="#00FF00"
+          :fill="rectFill(neuron)"
+          :stroke="rectStroke(neuron)"
         ></rect>
       </template>
     </template>

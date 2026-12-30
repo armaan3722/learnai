@@ -51,7 +51,16 @@ export type CategoricalInputNeuron =
   | ThreeOptionCategoricalInputNeuron
   | FourOptionCategoricalInputNeuron;
 
-export type InputNeuron = BinaryInputNeuron | CategoricalInputNeuron;
+export interface ContinuousInputNeuron extends BaseNeuron {
+  type: "input";
+  inputStyle: "continuous";
+  value: number
+  minValue: number
+  maxValue: number
+  scrollDistanceMultiplier: number
+}
+
+export type InputNeuron = BinaryInputNeuron | CategoricalInputNeuron | ContinuousInputNeuron;
 
 // Regular types
 export interface RegularNeuron extends BaseNeuron {

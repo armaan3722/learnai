@@ -7,6 +7,7 @@ import {
   inputRectStroke,
   inputNeuronOnClick,
   inputTextValue,
+  inputRectGradientFill, inputNeuronOnScroll,
 } from "../../scripts/inputNeuronHandler.ts";
 
 // Define raw neural network
@@ -14,13 +15,11 @@ let rawNeuralNetwork = ref<RawNeuron[][]>([
   [
     {
       type: "input",
-      inputStyle: "categorical",
-      value: 1,
-      numberOfCategories: 2,
-      categories: [
-        { name: "a", colour: "red" },
-        { name: "b", colour: "orange" },
-      ],
+      inputStyle: "continuous",
+      value: 0,
+      minValue: -10,
+      maxValue: 10,
+      scrollDistanceMultiplier: 0.01,
     },
     { type: "input", inputStyle: "binary", value: 1 },
   ],
@@ -58,15 +57,24 @@ function computeNeuralNetwork(network: RawNeuron[][]): ComputedNeuron[][] {
 const neuralNetwork = ref<ComputedNeuron[][]>(computeNeuralNetwork(rawNeuralNetwork.value));
 
 // Function to run on clicks
-function onClick(id: string) {
+function onClick(neuron: ComputedNeuron) {
   // Get layer and neuron number
-  const layer = parseInt(id.split(":")[0]);
-  const neuronNumber = parseInt(id.split(":")[1]);
-  const neuron = neuralNetwork.value[layer][neuronNumber];
+  // const layer = parseInt(id.split(":")[0]);
+  // const neuronNumber = parseInt(id.split(":")[1]);
+  // const neuron = neuralNetwork.value[layer][neuronNumber];
 
   // Check neuron input type
   if (neuron.type === "input") {
     inputNeuronOnClick(neuron);
+  }
+}
+
+// Function to run on scroll events
+function onScroll(event: WheelEvent, neuron: ComputedNeuron) {
+  if (neuron.type === 'input' && neuron.inputStyle === "continuous") {
+    inputNeuronOnScroll(event, neuron)
+  } else {
+    return
   }
 }
 
@@ -102,17 +110,24 @@ function getText(neuron: ComputedNeuron) {
   >
     <template v-for="layer in neuralNetwork">
       <template v-for="neuron in layer">
+        <linearGradient v-if="neuron.type === 'input' && neuron.inputStyle === 'continuous'" :key="`${neuron.id}_grad`" :id="`${neuron.id}_grad`" x1="0%" x2="0%" y1="100%" y2="0%">
+          <stop :offset="`${inputRectGradientFill(neuron)}%`" stop-color="#00FF00" />
+          <stop :offset="`${inputRectGradientFill(neuron)}%`" stop-color="#000000" />
+        </linearGradient>
+
         <circle
           v-if="neuron.type === 'regular'"
-          @click="onClick(neuron.id)"
+          @click="onClick(neuron)"
           :cx="neuron.x"
           :cy="neuron.y"
           :r="NEURON_SIZE / 2"
           fill="#FF0000"
         ></circle>
+
         <rect
           v-if="neuron.type === 'input' || neuron.type === 'output'"
-          @click="onClick(neuron.id)"
+          @click="onClick(neuron)"
+          @wheel="onScroll($event, neuron)"
           :x="neuron.x - NEURON_SIZE / 2"
           :y="neuron.y - NEURON_SIZE / 2"
           :width="NEURON_SIZE"
@@ -120,6 +135,7 @@ function getText(neuron: ComputedNeuron) {
           :fill="rectFill(neuron)"
           :stroke="rectStroke(neuron)"
         ></rect>
+
         <text
           :x="neuron.x"
           :y="neuron.y + NEURON_SIZE / 2 + 15"
